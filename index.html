@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kurniawan K. Bachtiar — Dump Truck Driver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --asphalt:#191c1e;
+    --asphalt-2:#24282b;
+    --steel:#4a5a63;
+    --yellow:#f2b705;
+    --orange:#e35205;
+    --concrete:#e7e2d6;
+    --smoke:#f6f4ee;
+    --line:rgba(246,244,238,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--asphalt);
+    color:var(--smoke);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.eyebrow,.stat-num{font-family:'Oswald', sans-serif; text-transform:uppercase;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+
+  /* road-line divider */
+  .road-divider{
+    height:6px;
+    background:repeating-linear-gradient(90deg, var(--yellow) 0 40px, transparent 40px 70px);
+    opacity:0.9;
+  }
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(25,28,30,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; justify-content:space-between; align-items:center; padding:14px 24px;}
+  .brand{font-family:'Oswald',sans-serif; font-weight:700; letter-spacing:1px; font-size:1.05rem;}
+  .brand span{color:var(--yellow);}
+  nav ul{list-style:none; display:flex; gap:28px;}
+  nav a{font-size:0.85rem; letter-spacing:0.5px; text-transform:uppercase; opacity:0.8; transition:opacity .2s, color .2s;}
+  nav a:hover{opacity:1; color:var(--yellow);}
+  @media (max-width:640px){ nav ul{gap:16px;} nav a{font-size:0.7rem;} }
+
+  /* HERO */
+  header.hero{
+    position:relative;
+    padding:100px 0 90px;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(242,183,5,0.10), transparent 45%),
+      linear-gradient(var(--asphalt), var(--asphalt));
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:0; height:10px;
+    background:repeating-linear-gradient(90deg, var(--yellow) 0 60px, transparent 60px 110px);
+    animation: roll 6s linear infinite;
+  }
+  @keyframes roll{ from{background-position:0 0;} to{background-position:340px 0;} }
+  .eyebrow{
+    color:var(--yellow); font-size:0.85rem; letter-spacing:3px; font-weight:600; margin-bottom:18px; display:inline-block;
+    border:1px solid rgba(242,183,5,0.4); padding:6px 14px; border-radius:2px;
+  }
+  h1.name{font-size:clamp(2.6rem, 6vw, 4.6rem); font-weight:700; line-height:1.02; letter-spacing:0.5px;}
+  h1.name em{font-style:normal; color:var(--yellow);}
+  .role{font-size:clamp(1.05rem,2vw,1.3rem); color:var(--concrete); margin-top:18px; max-width:640px; font-weight:400;}
+  .hero-cta{display:flex; gap:16px; margin-top:38px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px; font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:1px; font-size:0.85rem; font-weight:600;
+    border-radius:2px; transition:transform .18s ease, background .18s ease;
+  }
+  .btn-solid{background:var(--yellow); color:var(--asphalt);}
+  .btn-solid:hover{transform:translateY(-2px); background:#ffcc2e;}
+  .btn-outline{border:1px solid var(--line); color:var(--smoke);}
+  .btn-outline:hover{border-color:var(--yellow); color:var(--yellow); transform:translateY(-2px);}
+
+  /* STATS STRIP */
+  .stats{
+    background:var(--asphalt-2);
+    border-bottom:1px solid var(--line);
+  }
+  .stats .wrap{display:grid; grid-template-columns:repeat(4,1fr); gap:0; padding:36px 24px;}
+  .stat{text-align:center; border-right:1px solid var(--line); padding:0 12px;}
+  .stat:last-child{border-right:none;}
+  .stat-num{font-size:clamp(1.8rem,4vw,2.6rem); font-weight:700; color:var(--yellow);}
+  .stat-label{font-size:0.72rem; letter-spacing:1px; text-transform:uppercase; color:var(--concrete); opacity:0.75; margin-top:4px;}
+  @media (max-width:700px){ .stats .wrap{grid-template-columns:repeat(2,1fr); gap:24px 0;} .stat{border-right:none; border-bottom:1px solid var(--line); padding-bottom:20px;} .stat:nth-child(2n){border-right:1px solid var(--line);} }
+
+  section{padding:90px 0;}
+  .section-head{margin-bottom:52px;}
+  .section-head .eyebrow{margin-bottom:10px;}
+  .section-head h2{font-size:clamp(1.8rem,4vw,2.6rem); font-weight:600;}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+  @media (max-width:800px){ .about-grid{grid-template-columns:1fr; gap:36px;} }
+  .data-list{list-style:none;}
+  .data-list li{
+    display:flex; justify-content:space-between; gap:20px;
+    padding:14px 0; border-bottom:1px solid var(--line); font-size:0.95rem;
+  }
+  .data-list li span:first-child{color:var(--concrete); opacity:0.6; letter-spacing:0.5px; text-transform:uppercase; font-size:0.75rem; padding-top:3px;}
+  .data-list li span:last-child{text-align:right; font-weight:500;}
+  .about-text p{color:var(--concrete); margin-bottom:16px; font-size:1rem;}
+  .about-text strong{color:var(--yellow);}
+
+  /* TIMELINE (route / experience) */
+  .route{position:relative; padding-left:40px;}
+  .route::before{
+    content:""; position:absolute; left:9px; top:6px; bottom:6px; width:3px;
+    background:repeating-linear-gradient(180deg, var(--yellow) 0 14px, transparent 14px 26px);
+  }
+  .stop{position:relative; margin-bottom:52px;}
+  .stop:last-child{margin-bottom:0;}
+  .stop::before{
+    content:""; position:absolute; left:-40px; top:4px; width:20px; height:20px;
+    background:var(--asphalt); border:3px solid var(--yellow); border-radius:50%;
+  }
+  .stop-period{font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:var(--yellow); letter-spacing:0.5px;}
+  .stop-title{font-family:'Oswald',sans-serif; font-size:1.3rem; font-weight:600; margin:6px 0 4px;}
+  .stop-place{color:var(--concrete); opacity:0.85; font-size:0.9rem; margin-bottom:10px;}
+  .stop-desc{color:var(--concrete); opacity:0.9; font-size:0.95rem; max-width:600px;}
+  .tag{
+    display:inline-block; font-size:0.7rem; letter-spacing:0.5px; text-transform:uppercase;
+    border:1px solid rgba(242,183,5,0.4); color:var(--yellow); padding:3px 10px; border-radius:2px; margin-top:12px;
+  }
+
+  /* EDUCATION */
+  .edu-card{
+    background:var(--asphalt-2); border:1px solid var(--line); border-radius:4px; padding:32px;
+    display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;
+  }
+  .edu-card h3{font-family:'Oswald',sans-serif; font-size:1.2rem; font-weight:600;}
+  .edu-card p{color:var(--concrete); opacity:0.85; font-size:0.9rem; margin-top:6px;}
+  .edu-year{font-family:'JetBrains Mono',monospace; color:var(--yellow); font-size:1rem;}
+
+  /* SKILLS */
+  .skills-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media (max-width:800px){ .skills-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:520px){ .skills-grid{grid-template-columns:1fr;} }
+  .skill-card{
+    background:var(--asphalt-2); border:1px solid var(--line); border-radius:4px; padding:26px;
+    transition:border-color .2s;
+  }
+  .skill-card:hover{border-color:var(--yellow);}
+  .skill-card .icon{font-size:1.6rem; color:var(--yellow); margin-bottom:14px; display:block;}
+  .skill-card h3{font-size:1rem; font-weight:600; font-family:'Oswald',sans-serif;}
+  .skill-card p{color:var(--concrete); opacity:0.75; font-size:0.85rem; margin-top:6px;}
+
+  /* CONTACT / FOOTER */
+  footer{
+    background:var(--asphalt-2); border-top:1px solid var(--line); padding:70px 0 40px;
+  }
+  .contact-grid{display:flex; justify-content:space-between; flex-wrap:wrap; gap:40px; margin-bottom:50px;}
+  .contact-grid h2{font-size:clamp(1.8rem,4vw,2.4rem); max-width:480px; font-weight:600;}
+  .contact-items{display:flex; flex-direction:column; gap:16px;}
+  .contact-item{display:flex; gap:14px; align-items:center; font-size:0.95rem;}
+  .contact-item .icon{color:var(--yellow); font-family:'JetBrains Mono',monospace;}
+  .foot-bottom{
+    border-top:1px solid var(--line); padding-top:24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-size:0.78rem; color:var(--concrete); opacity:0.55;
+  }
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.show{opacity:1; transform:none;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none; transition:none;}
+    header.hero::after{animation:none;}
+  }
+
+  :focus-visible{outline:2px solid var(--yellow); outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Portofolio
+      <span>Kurniawan</span></div>
+    <ul>
+      <li><a href="#about">Data Diri</a></li>
+      <li><a href="#pengalaman">Pengalaman</a></li>
+      <li><a href="#keahlian">Keahlian</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Siap Ditempatkan · Driver Dump Truck 10–12 Roda</span>
+    <h1 class="name">Kurniawan K.<br><em>Bachtiar</em></h1>
+    <p class="role">Driver Dump Truck berpengalaman di area pertambangan &amp; konstruksi. Terbiasa dengan medan site tambang, disiplin keselamatan kerja (HSE), dan siap ditempatkan di luar kota.</p>
+    <div class="hero-cta">
+      <a href="#kontak" class="btn btn-solid">Hubungi Saya</a>
+      <a href="#pengalaman" class="btn btn-outline">Lihat Pengalaman Kerja</a>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat">
+      <div class="stat-num mono">3+</div>
+      <div class="stat-label">Tahun Pengalaman</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num mono">10–12</div>
+      <div class="stat-label">Kelas Roda Truck</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num mono">1</div>
+      <div class="stat-label">Site Tambang Ditangani</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num mono">Zero</div>
+      <div class="stat-label">Catatan Kecelakaan</div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Tentang</span>
+      <h2>Data Diri</h2>
+    </div>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>Saya <strong>Kurniawan K. Bachtiar</strong>, lahir dan besar di Sauk, Bolaang Mongondow, Sulawesi Utara. Sejak 2022 saya berkecimpung sebagai driver di sektor konstruksi dan pertambangan, dengan pengalaman langsung mengoperasikan dump truck di site tambang nikel.</p>
+        <p>Saya mencari posisi <strong>Driver Dump Truck 10 Roda</strong> dan terbuka untuk penempatan di luar Sulawesi Utara, termasuk area remote seperti Maluku Utara.</p>
+      </div>
+      <ul class="data-list">
+        <li><span>Tempat, Tgl Lahir</span><span>Sauk, 12 Januari 1995</span></li>
+        <li><span>Jenis Kelamin</span><span>Laki-laki</span></li>
+        <li><span>Status</span><span>Belum Kawin</span></li>
+        <li><span>Agama</span><span>Islam</span></li>
+        <li><span>Kewarganegaraan</span><span>Indonesia (WNI)</span></li>
+        <li><span>Pendidikan Terakhir</span><span>SMA / Sederajat</span></li>
+        <li><span>Domisili</span><span>Dusun 1, Desa Sauk, Kec. Lolak, Kab. Bolaang Mongondow</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="road-divider"></div></div>
+
+<section id="pengalaman">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Rute Karier</span>
+      <h2>Pengalaman Kerja</h2>
+    </div>
+    <div class="route reveal">
+      <div class="stop">
+        <div class="stop-period">Jul 2022 — Nov 2025</div>
+        <div class="stop-title">Dump Truck Driver Production</div>
+        <div class="stop-place">PT Trimegah Bangun Persada Tbk — Site Kawasi, Pulau Obi, Halmahera Selatan</div>
+        <p class="stop-desc">Mengoperasikan dump truck produksi di area pertambangan nikel. Berhenti bekerja karena mengundurkan diri (resign) setelah menyelesaikan masa kerja dengan baik.</p>
+        <span class="tag">Nickel Mining Site</span>
+      </div>
+    
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="road-divider"></div></div>
+
+<section id="pendidikan">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Latar Belakang</span>
+      <h2>Pendidikan</h2>
+    </div>
+    <div class="edu-card reveal">
+      <div>
+        <h3>Paket C Setara SMA — Program IPS</h3>
+        <p>PKBM Murni, Desa Solog, Kec. Lolak, Kab. Bolaang Mongondow</p>
+      </div>
+      <div class="edu-year mono">Lulus 2016</div>
+    </div>
+  </div>
+</section>
+
+<section id="keahlian">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Kompetensi</span>
+      <h2>Keahlian &amp; Sertifikasi</h2>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <span class="icon">🚛</span>
+        <h3>SIM B II Umum</h3>
+        <p>Lisensi mengemudi kendaraan besar/umum yang masih berlaku.</p>
+      </div>
+      <div class="skill-card">
+        <span class="icon">⚙️</span>
+        <h3>SIMPER — DT Howo 10 Roda</h3>
+        <p>Mobile Equipment Permit untuk pengoperasian dump truck di area site tambang.</p>
+      </div>
+      <div class="skill-card">
+        <span class="icon">🦺</span>
+        <h3>HSE Zero Accident</h3>
+        <p>Terbiasa dengan standar keselamatan kerja (HSE) di lingkungan pertambangan.</p>
+      </div>
+      <div class="skill-card">
+        <span class="icon">🗺️</span>
+        <h3>Medan Site Tambang</h3>
+        <p>Berpengalaman menghadapi kondisi jalan dan medan operasional site tambang nikel.</p>
+      </div>
+      <div class="skill-card">
+        <span class="icon">🧭</span>
+        <h3>Siap Penempatan Luar Kota</h3>
+        <p>Terbuka untuk penempatan jauh dari domisili, termasuk area remote/pulau.</p>
+      </div>
+      <div class="skill-card">
+        <span class="icon">🤝</span>
+        <h3>Kerja Tim &amp; Disiplin</h3>
+        <p>Dinilai kooperatif dan pekerja keras oleh perusahaan sebelumnya.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="kontak">
+  <div class="wrap">
+    <div class="contact-grid">
+      <h2>Tertarik mengajak kerja sama? Hubungi langsung.</h2>
+      <div class="contact-items">
+        <div class="contact-item"><span class="icon">TEL</span> <span>0812-4149-0100</span></div>
+        <div class="contact-item"><span class="icon">LOK</span> <span>Dusun 1, Desa Sauk, Kec. Lolak, Kab. Bolaang Mongondow, Sulawesi Utara</span></div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Kurniawan K. Bachtiar</span>
+      <span>Dibangun sebagai portofolio kerja pribadi</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  reveals.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
